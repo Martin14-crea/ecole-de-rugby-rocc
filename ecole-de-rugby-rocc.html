@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>École de Rugby — ROCC Chantilly</title>
+<meta name="description" content="École de rugby du ROCC, Stade des Bourgognes à Chantilly. Du baby-rugby aux U14. Labellisée par la Fédération Française de Rugby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  EMPLACEMENTS PHOTO — 14 slots
+  Pour remplir : ajouter src="..." sur le <img data-slot="Pxx">.
+  Un slot sans image affiche sa fiche technique (format + sujet).
+  ------------------------------------------------------------
+  P01  Bande héro, plein écran          21:9   2400x1030  Vue large du terrain, samedi matin
+  P02  Carte Baby / U6                  4:3    1200x900   Tout-petits, ballon dans les bras
+  P03  Carte U8                          4:3    1200x900   Contact au sol, sourire
+  P04  Carte U10                         4:3    1200x900   Passe en mouvement
+  P05  Carte U12                         4:3    1200x900   Mêlée ou touche
+  P06  Carte U14                         4:3    1200x900   Duel, intensité
+  P07  Carte Rugby a 5                   4:3    1200x900   Adultes mixtes, ambiance
+  P08  Bande parallaxe, plein écran     21:9   2400x1030  Regroupement vu de haut
+  P14  Fond de l'appel « Venez essayer » 16:9   2400x1350  Terrain vide, lumière du matin
+  P15  Carte U16                          4:3    1200x900   Entente Chantilly-Senlis
+  ------------------------------------------------------------
+  Section « La saison » — Résultats sportifs (3 cases) :
+  P27  Case U16                           4:3    1200x900   3e Régional 1
+  P28  Case U14                           4:3    1200x900   Champions Île-de-France
+  ------------------------------------------------------------
+  Section « La saison » — Vie du club (3 cases) :
+  P16  Case Espagne                       4:3    1200x900   déjà en place
+  P17  Case Tournois                      4:3    1200x900   déjà en place
+  P18  Case Convivialité                  4:3    1200x900   déjà en place
+  ------------------------------------------------------------
+  P21, P22, P25, P26 : photos U8/U12 reçues pour l'ancien design en
+  lignes, retirées de la page depuis la refonte en cases. Fichiers
+  conservés dans photos/, prêts à être replacés si besoin.
+  ============================================================
+-->
+
+<style>
+/* ============================================================
+   TOKENS — rouge / vert / blanc du ROCC
+   Le blanc du maillot en fond, le vert en masse, le rouge en
+   signal (la ligne de passe, les actions, l'accent).
+   ============================================================ */
+:root{
+  --blanc:      #F5F6F2;
+  --blanc-pur:  #FFFFFF;
+  --encre:      #0E1310;
+  --encre-60:   #0E131099;
+  --encre-30:   #0E13104d;
+
+  --rouge:        #C8102E;
+  --rouge-sombre: #8C0B21;
+  --vert:         #0E5C34;
+  --vert-sombre:  #06331D;
+  --vert-clair:   #2F8F55;
+
+  --display: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+  --texte:   "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:    "Spline Sans Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --marge: clamp(18px, 4vw, 64px);
+  --rythme: clamp(72px, 11vh, 140px);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:auto}
+body{
+  margin:0; background:var(--blanc); color:var(--encre);
+  font-family:var(--texte); font-size:clamp(15px,1.05vw,17px);
+  line-height:1.55; letter-spacing:-0.005em; overflow-x:hidden;
+}
+img{display:block; max-width:100%}
+a{color:inherit}
+button{font:inherit; color:inherit; border:0; background:none; cursor:pointer}
+::selection{background:var(--rouge); color:#fff}
+
+h1,h2,h3,.display{
+  font-family:var(--display); font-weight:800; text-transform:uppercase;
+  line-height:0.84; letter-spacing:-0.012em; margin:0;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:0.16em;
+  text-transform:uppercase; color:var(--encre-60);
+}
+:focus-visible{outline:3px solid var(--rouge); outline-offset:3px}
+
+/* ============================================================
+   PHOTO — composant + fiche technique quand le slot est vide
+   ============================================================ */
+.photo{
+  position:relative; overflow:hidden; background:var(--vert-sombre);
+  isolation:isolate;
+}
+.photo img{width:100%; height:100%; object-fit:cover; position:relative; z-index:2}
+.photo .fiche{
+  position:absolute; inset:0; z-index:1; color:#fff;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:clamp(12px,1.4vw,20px); gap:10px;
+  background:
+    repeating-linear-gradient(135deg, #ffffff0f 0 1px, transparent 1px 11px),
+    linear-gradient(160deg, var(--vert) 0%, var(--vert-sombre) 100%);
+}
+.photo .fiche .ref{
+  font-family:var(--display); font-weight:900; font-size:clamp(26px,3.4vw,54px);
+  line-height:.8; opacity:.9;
+}
+.photo .fiche .meta{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.09em;
+  text-transform:uppercase; opacity:.72; line-height:1.7;
+}
+.photo .fiche .meta b{display:block; font-weight:500; opacity:.95; letter-spacing:.06em}
+.photo .fiche::after{
+  content:""; position:absolute; right:12px; top:12px;
+  width:22px; height:22px; border:1.5px solid #ffffff5c; border-radius:50%;
+}
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+#loader{
+  position:fixed; inset:0; z-index:200; background:var(--vert-sombre);
+  display:grid; place-items:center; color:var(--blanc);
+  transition:clip-path 900ms cubic-bezier(.76,0,.24,1); clip-path:inset(0 0 0 0);
+}
+#loader.parti{clip-path:inset(0 0 100% 0); pointer-events:none}
+#loader .marque{
+  font-family:var(--display); font-weight:900; text-transform:uppercase;
+  font-size:clamp(48px,13vw,180px); line-height:0.8; overflow:hidden; text-align:center;
+}
+#loader .marque span{display:block; transform:translateY(105%); animation:monte .7s cubic-bezier(.2,.8,.2,1) forwards}
+#loader .marque span:nth-child(2){animation-delay:.08s; color:var(--rouge)}
+#loader .compte{
+  position:absolute; bottom:var(--marge); right:var(--marge);
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em; opacity:.7;
+}
+@keyframes monte{to{transform:translateY(0)}}
+
+/* ============================================================
+   ENTÊTE
+   ============================================================ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:14px var(--marge);
+}
+header::before{
+  content:""; position:absolute; inset:0; background:var(--blanc);
+  transform:translateY(-101%); transition:transform .45s cubic-bezier(.4,0,.2,1);
+  border-bottom:1px solid var(--encre-30); z-index:-1;
+}
+header.colle::before{transform:translateY(0)}
+.logo{
+  display:flex; align-items:center; gap:9px; text-decoration:none;
+  font-family:var(--display); font-weight:900; font-size:20px;
+  text-transform:uppercase; letter-spacing:0.02em;
+}
+.logo .balle{
+  width:26px; height:17px; border-radius:50% / 60%;
+  background:var(--rouge); position:relative; transform:rotate(-24deg);
+  box-shadow:inset 0 0 0 2.5px var(--vert);
+}
+.logo .balle::after{
+  content:""; position:absolute; left:50%; top:4px; bottom:4px; width:1.5px;
+  background:var(--blanc); transform:translateX(-50%);
+}
+nav.principal{display:flex; gap:26px; align-items:center}
+nav.principal a{
+  text-decoration:none; font-family:var(--mono); font-size:12px;
+  letter-spacing:.08em; text-transform:uppercase; position:relative; padding:2px 0;
+}
+nav.principal a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1.5px; width:100%;
+  background:var(--rouge); transform:scaleX(0); transform-origin:right;
+  transition:transform .35s cubic-bezier(.4,0,.2,1);
+}
+nav.principal a:hover::after{transform:scaleX(1); transform-origin:left}
+.pilule{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--rouge); color:#fff; text-decoration:none;
+  padding:9px 16px; border-radius:999px;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  transition:background .3s;
+}
+.pilule:hover{background:var(--vert)}
+@media(max-width:860px){ nav.principal{display:none} }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:calc(100svh - 22vh); padding:calc(var(--marge) + 60px) var(--marge) var(--marge);
+  display:flex; flex-direction:column; justify-content:space-between; gap:32px; position:relative;
+}
+.hero .haut{display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap}
+.hero .titre{font-size:clamp(62px,15.5vw,260px); font-weight:900; letter-spacing:-0.02em}
+.hero .titre .ligne{display:block; overflow:hidden}
+.hero .titre .ligne > span{display:block; transform:translateY(102%)}
+.pret .hero .titre .ligne > span{transition:transform 1s cubic-bezier(.2,.85,.25,1); transform:translateY(0)}
+.pret .hero .titre .ligne:nth-child(2) > span{transition-delay:.07s}
+.hero .titre em{font-style:normal; color:var(--rouge)}
+.hero .bas{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:end;
+  border-top:1px solid var(--encre-30); padding-top:20px;
+}
+.hero .these{max-width:46ch; font-size:clamp(16px,1.35vw,20px); line-height:1.45}
+.hero .these strong{font-weight:600}
+.faits{display:flex; gap:clamp(18px,3vw,44px); flex-wrap:wrap; justify-content:flex-end}
+.fait .n{font-family:var(--display); font-weight:800; font-size:clamp(38px,4.6vw,64px); line-height:.85; color:var(--vert)}
+.fait:nth-child(even) .n{color:var(--rouge)}
+.fait .l{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--encre-60); margin-top:6px}
+@media(max-width:860px){ .hero .bas{grid-template-columns:1fr} .faits{justify-content:flex-start} }
+
+/* Bande héro P01 */
+.bande-hero{height:min(46vh,420px); width:100%}
+
+/* ============================================================
+   BANDEAU DÉFILANT
+   ============================================================ */
+.bandeau{background:var(--vert); color:var(--blanc); overflow:hidden; padding:13px 0}
+.bandeau .piste{display:flex; width:max-content; animation:defile 34s linear infinite}
+.bandeau span{
+  font-family:var(--display); font-weight:600; font-size:clamp(20px,2.3vw,32px);
+  text-transform:uppercase; padding:0 22px; white-space:nowrap;
+}
+.bandeau span i{font-style:normal; color:var(--rouge); -webkit-text-stroke:0.5px #fff}
+@keyframes defile{to{transform:translateX(-50%)}}
+.bandeau:hover .piste{animation-play-state:paused}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section{padding:var(--rythme) var(--marge)}
+.entete-section{
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:24px; flex-wrap:wrap; margin-bottom:clamp(30px,5vh,60px);
+}
+.entete-section h2{font-size:clamp(40px,7vw,110px)}
+.entete-section p{max-width:38ch; color:var(--encre-60); margin:0}
+.rev{opacity:0; transform:translateY(26px); transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.rev.vu{opacity:1; transform:none}
+
+/* ============================================================
+   PRINCIPES — trois blocs
+   ============================================================ */
+.blocs{display:grid; grid-template-columns:repeat(3,1fr); gap:2px}
+.bloc{
+  padding:clamp(20px,2.2vw,32px); min-height:clamp(200px,26vh,260px);
+  display:flex; flex-direction:column; justify-content:space-between;
+  color:#fff; position:relative; overflow:hidden;
+}
+.bloc:nth-child(1){background:var(--vert)}
+.bloc:nth-child(2){background:var(--rouge)}
+.bloc:nth-child(3){background:var(--blanc-pur); color:var(--encre); box-shadow:inset 0 0 0 1px var(--encre-30)}
+.bloc h3{font-size:clamp(24px,2.8vw,40px); max-width:14ch}
+.bloc p{margin:0; font-size:13.5px; line-height:1.45; max-width:32ch; opacity:.92}
+.bloc .rayure{
+  position:absolute; inset:0; opacity:.14; pointer-events:none;
+  background:repeating-linear-gradient(115deg, #fff 0 14px, transparent 14px 46px);
+  transform:translateY(-100%); transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.bloc:nth-child(3) .rayure{background:repeating-linear-gradient(115deg, var(--rouge) 0 14px, transparent 14px 46px); opacity:.1}
+.bloc:hover .rayure{transform:translateY(0)}
+@media(max-width:860px){ .blocs{grid-template-columns:1fr} }
+
+/* ============================================================
+   FIL DE JEU — la ligne de passe
+   ============================================================ */
+.fil{position:relative}
+.fil .trace{position:absolute; inset:0; z-index:0; pointer-events:none}
+.fil .trace svg{width:100%; height:100%}
+.fil .trace path{fill:none; stroke:var(--rouge); stroke-width:2; stroke-linecap:round}
+.fil > section, .fil > .bande-photo{position:relative; z-index:1}
+@media(max-width:860px){ .fil .trace{display:none} }
+
+/* ============================================================
+   CATÉGORIES
+   ============================================================ */
+.piste-cartes{
+  display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding-bottom:18px; margin-inline:calc(var(--marge) * -1); padding-inline:var(--marge);
+  scrollbar-width:thin; cursor:grab;
+}
+.piste-cartes.tire{cursor:grabbing; scroll-snap-type:none}
+.piste-cartes::-webkit-scrollbar{height:3px}
+.piste-cartes::-webkit-scrollbar-thumb{background:var(--encre-30)}
+.carte{
+  flex:0 0 clamp(260px,27vw,380px); scroll-snap-align:start;
+  background:var(--blanc-pur); border:1px solid var(--encre-30);
+  display:flex; flex-direction:column;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s;
+}
+.carte:hover{transform:translateY(-6px); border-color:var(--encre)}
+.carte .photo{aspect-ratio:4/3; width:100%}
+.carte .photo img{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.carte:hover .photo img{transform:scale(1.05)}
+.carte .haut-carte{padding:14px 18px; color:#fff; display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.carte .haut-carte h3{font-size:clamp(30px,3.2vw,46px)}
+.carte .haut-carte .annees{font-family:var(--mono); font-size:11px; letter-spacing:.06em; opacity:.85}
+.carte[data-silk="vert-clair"] .haut-carte{background:var(--vert-clair)}
+.carte[data-silk="rouge"] .haut-carte{background:var(--rouge)}
+.carte[data-silk="vert"] .haut-carte{background:var(--vert)}
+.carte[data-silk="rouge-sombre"] .haut-carte{background:var(--rouge-sombre)}
+.carte[data-silk="vert-sombre"] .haut-carte{background:var(--vert-sombre)}
+.carte[data-silk="blanc"] .haut-carte{background:var(--blanc-pur); color:var(--encre); box-shadow:inset 0 -1px 0 var(--encre-30)}
+.carte[data-silk="entente"] .haut-carte{background:linear-gradient(120deg, var(--rouge) 0%, var(--rouge) 46%, var(--vert) 54%, var(--vert) 100%)}
+.carte .corps{padding:18px; display:flex; flex-direction:column; gap:16px; flex:1}
+.carte ol{margin:0; padding:0; list-style:none; display:grid; gap:9px}
+.carte ol li{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; font-size:14.5px; line-height:1.4}
+.carte ol li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--rouge); margin-top:7px}
+.carte .creneaux{border-top:1px solid var(--encre-30); padding-top:12px; margin-top:auto}
+.carte .creneaux div{display:flex; justify-content:space-between; gap:12px; font-family:var(--mono); font-size:12.5px; padding:3px 0}
+.carte .encadrants{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--encre-60)}
+.commandes{display:flex; gap:8px; margin-top:18px}
+.commandes button{
+  width:44px; height:44px; border:1px solid var(--encre-30); border-radius:50%;
+  display:grid; place-items:center; transition:background .3s,color .3s,border-color .3s;
+}
+.commandes button:hover{background:var(--rouge); color:#fff; border-color:var(--rouge)}
+.commandes button svg{width:16px; height:16px}
+
+/* ============================================================
+   BANDE PHOTO PLEIN ÉCRAN (parallaxe légère)
+   ============================================================ */
+.bande-photo{height:min(72vh,640px); width:100%; overflow:hidden}
+.bande-photo .photo{height:100%}
+.bande-photo .photo img{transform:scale(1.14); will-change:transform}
+
+/* ============================================================
+   SEMAINE
+   ============================================================ */
+.semaine{display:grid; grid-template-columns:repeat(5,1fr); gap:2px; background:var(--encre-30)}
+.jour{background:var(--blanc); padding:20px 18px 24px; display:flex; flex-direction:column; gap:14px}
+.jour h3{font-size:clamp(28px,3vw,42px)}
+.jour .creneau{border-top:1px solid var(--encre-30); padding-top:9px}
+.jour .creneau .cat{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:22px; line-height:1; display:flex; align-items:center; gap:8px}
+.jour .creneau .cat .point{width:9px; height:9px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 0 1px #0e131033}
+.jour .creneau .h{font-family:var(--mono); font-size:12.5px; color:var(--encre-60); margin-top:3px}
+.jour.vide{background:var(--vert-sombre); color:var(--blanc)}
+.jour.vide p{font-size:14px; opacity:.7; margin:0}
+@media(max-width:1180px){ .semaine{grid-template-columns:repeat(3,1fr)} }
+@media(max-width:780px){ .semaine{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:480px){ .semaine{grid-template-columns:1fr} }
+
+/* ============================================================
+   MOTRICITÉ
+   ============================================================ */
+.bande-motricite{
+  background:var(--vert-sombre); color:var(--blanc);
+  padding:clamp(28px,4vh,48px) var(--marge);
+  display:flex; flex-direction:column; gap:12px; align-items:flex-start;
+}
+.bande-motricite h2{font-size:clamp(30px,4vw,58px)}
+.bande-motricite h2 em{font-style:normal; color:var(--rouge); -webkit-text-stroke:0}
+.bande-motricite p{max-width:60ch; opacity:.82; margin:0; font-size:14px; line-height:1.55}
+.bande-motricite .creneau-fort{
+  font-family:var(--mono); font-size:12px; letter-spacing:.06em;
+  border:1px solid #ffffff40; padding:8px 14px; border-radius:999px; margin-top:4px;
+}
+
+/* ============================================================
+   MOSAÏQUE — la saison
+   ============================================================ */
+/* ============================================================
+   SAISON — palmarès + ambiance
+   ============================================================ */
+/* ============================================================
+   SAISON — deux groupes de trois cases (resultats + vie du club)
+   ============================================================ */
+.saison-groupe{margin-bottom:clamp(28px,4vh,44px)}
+.saison-groupe:last-child{margin-bottom:0}
+.saison-soustitre{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--encre-60); margin:0 0 14px;
+}
+.cases-saison{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.cases-saison--deux{grid-template-columns:repeat(2,1fr)}
+.case-saison{
+  background:var(--blanc-pur); border:1px solid var(--encre-30);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.case-saison .photo{aspect-ratio:4/3}
+.case-saison .haut-case{padding:16px 20px; color:#fff}
+.case-saison .haut-case h4{
+  font-family:var(--display); font-weight:800; text-transform:uppercase;
+  font-size:clamp(28px,3vw,40px); line-height:.9; margin:0;
+}
+.case-saison .haut-case .sous{
+  font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+  opacity:.85; display:block; margin-top:5px;
+}
+.case-saison .corps-case{padding:16px 20px; display:flex; flex-direction:column; gap:8px}
+.case-saison .corps-case p{font-size:13.5px; line-height:1.55; color:var(--encre-60); margin:0}
+@media(max-width:860px){ .cases-saison{grid-template-columns:1fr} }
+
+/* ============================================================
+   APPEL
+   ============================================================ */
+.appel{
+  position:relative; text-align:center; padding-block:clamp(100px,18vh,210px);
+  color:var(--blanc); overflow:hidden;
+}
+.appel .fond{position:absolute; inset:0; z-index:0}
+.appel .fond .photo{height:100%}
+.appel .fond::after{content:""; position:absolute; inset:0; z-index:3; background:linear-gradient(180deg,#06331Dcc,#06331De6)}
+.appel > *{position:relative; z-index:4}
+.appel h2{font-size:clamp(48px,10vw,170px); margin-bottom:10px}
+.appel h2 em{font-style:normal; color:var(--rouge)}
+.appel .eyebrow{color:#ffffff99}
+.appel p{color:#ffffffc4; max-width:44ch; margin:0 auto 40px}
+.bouton-magnetique{
+  display:inline-grid; place-items:center; width:clamp(160px,19vw,220px); aspect-ratio:1;
+  border-radius:50%; background:var(--rouge); color:#fff; text-decoration:none;
+  font-family:var(--display); font-weight:800; text-transform:uppercase;
+  font-size:clamp(20px,2.2vw,28px); line-height:.95; text-align:center; padding:14px;
+  will-change:transform; transition:background .35s;
+}
+.bouton-magnetique:hover{background:var(--blanc-pur); color:var(--vert-sombre)}
+.bouton-magnetique .sous{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.12em; font-weight:400; margin-top:8px; opacity:.75}
+
+/* ============================================================
+   PIED
+   ============================================================ */
+footer{background:var(--encre); color:var(--blanc); padding:var(--rythme) var(--marge) 28px}
+footer .grille{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px; margin-bottom:60px}
+footer h4{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.55; margin:0 0 14px; font-weight:400}
+footer .adresse{font-family:var(--display); font-weight:800; text-transform:uppercase; font-size:clamp(30px,4vw,56px); line-height:.9}
+footer .adresse em{font-style:normal; color:var(--rouge)}
+footer ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+footer a{text-decoration:none; opacity:.82; transition:opacity .25s}
+footer a:hover{opacity:1; text-decoration:underline; text-underline-offset:4px}
+footer .legal{
+  border-top:1px solid #ffffff2a; padding-top:18px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em; opacity:.55;
+}
+@media(max-width:860px){ footer .grille{grid-template-columns:1fr} }
+
+/* ============================================================
+   MODALE — FICHE D'INSCRIPTION
+   ============================================================ */
+body.modal-actif{overflow:hidden}
+.modal-overlay{
+  position:fixed; inset:0; z-index:300; background:var(--encre-60);
+  display:flex; align-items:center; justify-content:center; padding:var(--marge);
+  opacity:0; visibility:hidden; transition:opacity .35s cubic-bezier(.4,0,.2,1), visibility 0s linear .35s;
+}
+.modal-overlay.ouvert{opacity:1; visibility:visible; transition:opacity .35s cubic-bezier(.4,0,.2,1)}
+.modal{
+  background:var(--blanc-pur); width:min(620px,100%); max-height:88vh; overflow-y:auto;
+  position:relative; box-shadow:0 30px 80px #0e131066;
+  transform:translateY(28px) scale(.98); transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.modal-overlay.ouvert .modal{transform:translateY(0) scale(1)}
+.modal-bandeau{background:var(--vert-sombre); color:#fff; padding:30px var(--marge) 24px; position:relative}
+.modal-bandeau h2{font-size:clamp(32px,5vw,52px)}
+.modal-bandeau p.eyebrow{margin:0 0 6px}
+.modal-bandeau .presentation{margin:10px 0 0; opacity:.82; font-size:14px; max-width:48ch; font-family:var(--texte); text-transform:none; letter-spacing:normal}
+.modal-fermer{
+  position:absolute; top:18px; right:18px; width:42px; height:42px; border-radius:50%;
+  border:1.5px solid #ffffff4d; display:grid; place-items:center; color:#fff; z-index:2;
+  transition:background .3s,border-color .3s,color .3s;
+}
+.modal-fermer:hover{background:#fff; border-color:#fff; color:var(--vert-sombre)}
+.modal-fermer svg{width:16px; height:16px}
+.modal-corps{padding:28px var(--marge) 34px}
+.champ{display:flex; flex-direction:column; gap:7px; margin-bottom:20px}
+.champ label{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--encre-60)}
+.champ input, .champ textarea{
+  font-family:var(--texte); font-size:15px; color:var(--encre); background:transparent;
+  border:0; border-bottom:1.5px solid var(--encre-30); padding:9px 2px; transition:border-color .25s; width:100%;
+}
+.champ input:focus, .champ textarea:focus{border-color:var(--rouge); outline:none}
+.champ textarea{resize:vertical; min-height:76px; font-size:14.5px; line-height:1.5}
+.ligne-deux{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media(max-width:560px){ .ligne-deux{grid-template-columns:1fr} }
+.suggestion-cat{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+  display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+  background:var(--blanc); border:1px solid var(--encre-30); color:var(--encre-60); width:fit-content;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.suggestion-cat.actif{background:var(--vert); color:#fff; border-color:var(--vert)}
+.suggestion-cat.hors{background:var(--rouge-sombre); color:#fff; border-color:var(--rouge-sombre)}
+.champ-checkbox{display:flex; gap:10px; align-items:flex-start; margin-bottom:24px}
+.champ-checkbox input{margin-top:3px; width:18px; height:18px; accent-color:var(--rouge); flex:0 0 auto}
+.champ-checkbox label{font-family:var(--texte); font-size:13.5px; line-height:1.5; color:var(--encre); text-transform:none; letter-spacing:normal}
+.bouton-inscrire{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%;
+  background:var(--rouge); color:#fff; border-radius:999px; padding:16px 30px;
+  font-family:var(--mono); font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+  transition:background .3s;
+}
+.bouton-inscrire:hover{background:var(--vert)}
+.bouton-inscrire:disabled{background:var(--encre-30); color:var(--encre-60); cursor:wait}
+.erreur-envoi{
+  font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--rouge-sombre);
+  background:#c8102e14; border:1px solid #c8102e40; border-radius:10px;
+  padding:12px 14px; margin:0 0 18px;
+}
+#vue-confirmation .modal-corps p{margin:0 0 14px; font-size:14.5px; line-height:1.55; color:var(--encre)}
+#vue-confirmation .modal-corps p:last-of-type{margin-bottom:24px}
+#vue-confirmation .modal-corps strong{font-weight:600}
+@media(max-width:560px){ .modal{max-height:100dvh; height:100%} .modal-overlay{padding:0} }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  .rev{opacity:1; transform:none}
+  .hero .titre .ligne > span{transform:none}
+  #loader{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="marque"><span>École</span><span>de rugby</span></div>
+  <div class="compte">ROCC — Chantilly</div>
+</div>
+
+<header id="entete">
+  <a class="logo" href="#"><span class="balle"></span>ROCC</a>
+  <nav class="principal">
+    <a href="#categories">Catégories</a>
+    <a href="#semaine">La semaine</a>
+    <a href="#motricite">Motricité</a>
+    <a href="#saison">La saison</a>
+    <a href="#essai">Venir essayer</a>
+  </nav>
+  <a class="pilule" href="#essai">Premier entraînement gratuit</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="haut">
+      <p class="eyebrow" style="margin:0">ROCC · École labellisée FFR ★ depuis 2022</p>
+      <p class="eyebrow" style="margin:0">Stade des Bourgognes · Chantilly</p>
+    </div>
+
+    <h1 class="titre">
+      <span class="ligne"><span>On n'avance</span></span>
+      <span class="ligne"><span><em>qu'</em>ensemble</span></span>
+    </h1>
+
+    <div class="bas">
+      <p class="these">Au rugby, la passe part toujours en arrière. <strong>Pour aller devant, il faut quelqu'un à côté de soi.</strong> C'est la première chose qu'on apprend ici, du baby-rugby aux U14 — avant même de savoir plaquer.</p>
+      <div class="faits">
+        <div class="fait"><div class="n">7</div><div class="l">catégories</div></div>
+        <div class="fait"><div class="n">4</div><div class="l">jours / semaine</div></div>
+        <div class="fait"><div class="n">2021</div><div class="l">année la plus jeune</div></div>
+        <div class="fait"><div class="n">★</div><div class="l">1<sup>re</sup> étoile FFR</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P01 -->
+  <div class="bande-hero">
+    <figure class="photo" style="height:100%; margin:0">
+      <img data-slot="P01" src="photos/P01.jpg" alt="Groupe de joueurs U10-U12 réunis autour des éducateurs en bord de terrain" referrerpolicy="no-referrer" onerror="this.remove()">
+      <figcaption class="fiche">
+        <span class="ref">P01</span>
+        <span class="meta"><b>Bande héro — plein écran</b>21:9 · 2400×1030 px<br>Vue large du terrain, samedi matin</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="bandeau" aria-hidden="true">
+    <div class="piste">
+      <span>Baby-rugby <i>—</i> U8 <i>—</i> U10 <i>—</i> U12 <i>—</i> U14 <i>—</i> U16 <i>—</i> Rugby à 5 <i>—</i></span>
+      <span>Baby-rugby <i>—</i> U8 <i>—</i> U10 <i>—</i> U12 <i>—</i> U14 <i>—</i> U16 <i>—</i> Rugby à 5 <i>—</i></span>
+      <span>Baby-rugby <i>—</i> U8 <i>—</i> U10 <i>—</i> U12 <i>—</i> U14 <i>—</i> U16 <i>—</i> Rugby à 5 <i>—</i></span>
+      <span>Baby-rugby <i>—</i> U8 <i>—</i> U10 <i>—</i> U12 <i>—</i> U14 <i>—</i> U16 <i>—</i> Rugby à 5 <i>—</i></span>
+    </div>
+  </div>
+
+  <!-- PRINCIPES -->
+  <section id="principes">
+    <div class="entete-section rev">
+      <h2>Ce qu'on<br>vient chercher</h2>
+      <p>Trois objectifs, dans cet ordre d'importance, pour toutes les catégories de l'école.</p>
+    </div>
+
+    <div class="saison-groupe rev">
+      <p class="saison-soustitre">Sportivement</p>
+      <div class="blocs">
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow" style="color:#ffffffb3">Le jeu</p>
+          <div>
+            <h3>Le bagage technique</h3>
+            <p>Élever le niveau de jeu du joueur : la passe, le soutien, la lecture de l'espace.</p>
+          </div>
+        </article>
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow" style="color:#ffffffb3">Le club</p>
+          <div>
+            <h3>Une formation sportive et culturelle</h3>
+            <p>Les règles, l'arbitre, l'adversaire, la troisième mi-temps : le rugby s'apprend aussi en dehors du terrain.</p>
+          </div>
+        </article>
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow">L'essentiel</p>
+          <div>
+            <h3>Le plaisir de venir</h3>
+            <p>L'envie de revenir samedi prochain. Sans elle, les deux premiers ne tiennent pas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="saison-groupe rev">
+      <p class="saison-soustitre">Vie du club</p>
+      <div class="blocs">
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow" style="color:#ffffffb3">L'organisation du club</p>
+          <div>
+            <h3>Bénévolat</h3>
+            <p>Le club tourne grâce à l'engagement des parents et des bénévoles. Chacun peut donner un coup de main, à son rythme et selon ses disponibilités.</p>
+          </div>
+        </article>
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow" style="color:#ffffffb3">Espace convivial</p>
+          <div>
+            <h3>Club house</h3>
+            <p>Un espace pour travailler ou discuter pendant que votre enfant joue au rugby. On peut y suivre l'entraînement tout en avançant sur ses propres affaires.</p>
+          </div>
+        </article>
+        <article class="bloc">
+          <span class="rayure"></span>
+          <p class="eyebrow">Un club voyageur</p>
+          <div>
+            <h3>Des voyages et du partage</h3>
+            <p>Tournois, déplacements et pique-niques rythment la saison. Autant d'occasions de jouer ailleurs et de se retrouver en dehors du terrain.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="fil" id="fil">
+    <div class="trace" aria-hidden="true">
+      <svg viewBox="0 0 100 1000" preserveAspectRatio="none">
+        <path id="ligne-passe" vector-effect="non-scaling-stroke"
+          d="M 6 0 C 6 70, 94 90, 94 175 C 94 265, 8 275, 8 365 C 8 455, 92 470, 92 560 C 92 650, 10 665, 10 760 C 10 850, 50 880, 50 1000" />
+      </svg>
+    </div>
+
+    <!-- CATÉGORIES -->
+    <section id="categories">
+      <div class="entete-section rev">
+        <h2>Les catégories</h2>
+        <p>Chaque groupe a ses trois axes de travail, ses créneaux et ses éducateurs. On place l'enfant sur son année de naissance, pas sur son gabarit.</p>
+      </div>
+
+      <div class="piste-cartes rev" id="piste" tabindex="0" aria-label="Catégories de l'école de rugby, faire défiler horizontalement">
+
+        <article class="carte" data-silk="vert-clair">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P02" src="photos/P02.jpg" alt="Groupe baby-rugby au sol, ballon en main" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P02</span><span class="meta"><b>Baby / U6</b>4:3 · 1200×900<br>Tout-petits, ballon dans les bras</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>Baby&nbsp;/&nbsp;U6</h3><span class="annees">2021 · 2022 · 2023</span></div>
+          <div class="corps">
+            <ol>
+              <li>Apprendre à jouer ensemble.</li>
+              <li>Respecter les règles de la vie en collectivité.</li>
+              <li>Développer la motricité et la manipulation du ballon.</li>
+            </ol>
+            <div class="creneaux"><div><span>Samedi</span><span>10:00 — 10:45</span></div></div>
+            <p class="encadrants">Éducatrices : Aitana &amp; Félicie</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="rouge">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P03" src="photos/P03.jpg" alt="Groupe U8 assis en cercle avec les éducateurs, débriefing" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P03</span><span class="meta"><b>U8</b>4:3 · 1200×900<br>Contact au sol, sourire</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>U8</h3><span class="annees">2019 · 2020</span></div>
+          <div class="corps">
+            <ol>
+              <li>Surmonter la peur de la chute et du contact.</li>
+              <li>Manipulation du ballon et coordination.</li>
+              <li>Jouer en équipe.</li>
+            </ol>
+            <div class="creneaux"><div><span>Mardi</span><span>18:00 — 19:30</span></div></div>
+            <p class="encadrants">Éducateurs : Muriel &amp; Francis</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="vert">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P04" src="photos/P04.jpg" alt="Groupe U10 en cercle avec l'éducateur, briefing sur le terrain" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P04</span><span class="meta"><b>U10</b>4:3 · 1200×900<br>Passe en mouvement</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>U10</h3><span class="annees">2017 · 2018</span></div>
+          <div class="corps">
+            <ol>
+              <li>Développer les bons gestes et la motricité.</li>
+              <li>Mettre en place les premières tactiques.</li>
+              <li>Manipulation de ballon et contact.</li>
+            </ol>
+            <div class="creneaux">
+              <div><span>Mardi</span><span>18:00 — 19:30</span></div>
+              <div><span>Samedi</span><span>10:30 — 12:00</span></div>
+            </div>
+            <p class="encadrants">Éducateurs : Julien &amp; Benjamin</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="rouge-sombre">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P05" src="photos/P05.jpg" alt="Joueurs U12 formant la haie d'honneur en fin de match, plateau ensoleillé" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P05</span><span class="meta"><b>U12</b>4:3 · 1200×900<br>Mêlée ou touche</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>U12</h3><span class="annees">2015 · 2016</span></div>
+          <div class="corps">
+            <ol>
+              <li>Placement offensif et défensif.</li>
+              <li>Mêlée et touche.</li>
+              <li>Ruck et jeu au pied.</li>
+            </ol>
+            <div class="creneaux">
+              <div><span>Mardi</span><span>18:00 — 19:30</span></div>
+              <div><span>Samedi</span><span>11:00 — 12:30</span></div>
+            </div>
+            <p class="encadrants">Éducateurs : Philippe &amp; Guillaume</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="vert-sombre">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P06" src="photos/P06.jpg" alt="Joueurs U14 en course, balle en main, devant le fanion École de rugby labellisée FFR" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P06</span><span class="meta"><b>U14</b>4:3 · 1200×900<br>Duel, intensité</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>U14</h3><span class="annees">2013 · 2014</span></div>
+          <div class="corps">
+            <ol>
+              <li>Perfectionnement tactique.</li>
+              <li>Découverte des postes spécifiques.</li>
+              <li>S'adapter à son développement physique.</li>
+            </ol>
+            <div class="creneaux">
+              <div><span>Mercredi</span><span>18:30 — 20:30</span></div>
+              <div><span>Samedi</span><span>11:30 — 13:30</span></div>
+            </div>
+            <p class="encadrants">Responsables : Bastien &amp; Nicolas</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="entente">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P15" src="photos/P15.jpg" alt="Équipe U16 en entente Chantilly-Senlis, photo de groupe avec le coach" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P15</span><span class="meta"><b>U16</b>4:3 · 1200×900<br>Entente Chantilly-Senlis</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>U16</h3><span class="annees">2011 · 2012</span></div>
+          <div class="corps">
+            <ol>
+              <li>Entente avec le RC Senlis : effectif commun, plus de partenaires d'entraînement.</li>
+              <li>Poursuite du perfectionnement tactique et des postes spécifiques.</li>
+              <li>Préparation physique adaptée à l'adolescence.</li>
+            </ol>
+            <div class="creneaux">
+              <div><span>Mercredi</span><span>18:30 — 20:00</span></div>
+              <div><span>Vendredi</span><span>18:30 — 20:00</span></div>
+            </div>
+            <p class="encadrants">En entente avec le RC Senlis</p>
+          </div>
+        </article>
+
+        <article class="carte" data-silk="blanc">
+          <figure class="photo" style="margin:0">
+            <img data-slot="P07" src="photos/P07.jpg" alt="Équipe rugby à 5, maillots Ville de Chantilly, ambiance conviviale" referrerpolicy="no-referrer" onerror="this.remove()">
+            <figcaption class="fiche"><span class="ref">P07</span><span class="meta"><b>Rugby à 5</b>4:3 · 1200×900<br>Adultes mixtes, ambiance</span></figcaption>
+          </figure>
+          <div class="haut-carte"><h3>Rugby à 5</h3><span class="annees">Adultes · mixte</span></div>
+          <div class="corps">
+            <ol>
+              <li>Une activité sportive, ludique et conviviale.</li>
+              <li>Découvrir ou reprendre le rugby, sans plaquage.</li>
+              <li>Développer la cohésion et le collectif.</li>
+            </ol>
+            <div class="creneaux"><div><span>Mercredi</span><span>20:00 — 21:30</span></div></div>
+            <p class="encadrants">Responsable : Aitana</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="commandes">
+        <button type="button" id="prec" aria-label="Catégorie précédente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4 7 12l8 8"/></svg>
+        </button>
+        <button type="button" id="suiv" aria-label="Catégorie suivante">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4l8 8-8 8"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- P08 -->
+    <div class="bande-photo" id="bande-parallaxe">
+      <figure class="photo" style="margin:0">
+        <img data-slot="P08" src="photos/P08.jpg" alt="Grand groupe de joueurs et éducateurs réunis sur le terrain lors d'un plateau" referrerpolicy="no-referrer" onerror="this.remove()">
+        <figcaption class="fiche">
+          <span class="ref">P08</span>
+          <span class="meta"><b>Bande parallaxe — plein écran</b>21:9 · 2400×1030 px<br>Regroupement vu de haut</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- SEMAINE -->
+    <section id="semaine">
+      <div class="entete-section rev">
+        <h2>La semaine</h2>
+        <p>Tout se passe sur le terrain de rugby du Stade des Bourgognes, à Chantilly.</p>
+      </div>
+      <div class="semaine rev">
+        <div class="jour">
+          <h3>Mardi</h3>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--rouge)"></span>U8</div><div class="h">18:00 — 19:30</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--vert)"></span>U10</div><div class="h">18:00 — 19:30</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--rouge-sombre)"></span>U12</div><div class="h">18:00 — 19:30</div></div>
+        </div>
+        <div class="jour">
+          <h3>Mercredi</h3>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--vert-sombre)"></span>U14</div><div class="h">18:30 — 20:30</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:linear-gradient(135deg,var(--rouge) 50%,var(--vert) 50%)"></span>U16</div><div class="h">18:30 — 20:00</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--blanc-pur)"></span>Rugby à 5</div><div class="h">20:00 — 21:30</div></div>
+        </div>
+        <div class="jour vide">
+          <h3>Jeudi</h3>
+          <div class="creneau" style="border-color:#ffffff40"><div class="cat"><span class="point" style="background:var(--rouge)"></span>Motricité</div><div class="h" style="color:#ffffffa0">18:00 — 19:00</div></div>
+          <p>Séance complémentaire, petit effectif, ouverte à toutes les catégories.</p>
+        </div>
+        <div class="jour">
+          <h3>Vendredi</h3>
+          <div class="creneau"><div class="cat"><span class="point" style="background:linear-gradient(135deg,var(--rouge) 50%,var(--vert) 50%)"></span>U16</div><div class="h">18:30 — 20:00</div></div>
+        </div>
+        <div class="jour">
+          <h3>Samedi</h3>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--vert-clair)"></span>Baby / U6</div><div class="h">10:00 — 10:45</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--vert)"></span>U10</div><div class="h">10:30 — 12:00</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--rouge-sombre)"></span>U12</div><div class="h">11:00 — 12:30</div></div>
+          <div class="creneau"><div class="cat"><span class="point" style="background:var(--vert-sombre)"></span>U14</div><div class="h">11:30 — 13:30</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTRICITÉ -->
+    <section id="motricite" style="padding-inline:0">
+      <div class="bande-motricite rev">
+        <p class="eyebrow" style="color:#ffffff80">Le jeudi, en plus</p>
+        <h2>Motricité<br>et <em>physique</em></h2>
+        <p>Une séance complémentaire encadrée par un podologue-ostéopathe. Petit groupe, autres qualités travaillées : équilibre, appuis, coordination — de quoi laisser chaque joueur explorer ce qu'il sait faire.</p>
+        <span class="creneau-fort">Jeudi · 18:00 — 19:00</span>
+      </div>
+    </section>
+
+    <!-- MOSAÏQUE -->
+    <section id="saison">
+      <div class="entete-section rev">
+        <h2>La saison</h2>
+        <p>Les résultats sur le terrain, et l'esprit qui va avec.</p>
+      </div>
+
+      <div class="saison-groupe rev">
+        <p class="saison-soustitre">Résultats sportifs</p>
+        <div class="cases-saison cases-saison--deux">
+
+          <article class="case-saison">
+            <figure class="photo" style="margin:0">
+              <img data-slot="P27" src="photos/P27.jpg" alt="Équipe U16 alignée avant un match, entente Chantilly-Senlis" referrerpolicy="no-referrer" onerror="this.remove()">
+              <figcaption class="fiche"><span class="ref">P27</span><span class="meta"><b>U16 — résultat</b>4:3 · 1200×900</span></figcaption>
+            </figure>
+            <div class="haut-case" style="background:linear-gradient(120deg,var(--rouge) 0%,var(--rouge) 46%,var(--vert) 54%,var(--vert) 100%)">
+              <h4>U16</h4><span class="sous">3<sup>e</sup> · Régional 1</span>
+            </div>
+            <div class="corps-case">
+              <p>En entente avec le RC Senlis, l'équipe termine sur le podium régional.</p>
+              <p>Une belle récompense pour une génération qui progresse ensemble depuis plusieurs saisons.</p>
+            </div>
+          </article>
+
+          <article class="case-saison">
+            <figure class="photo" style="margin:0">
+              <img data-slot="P28" src="photos/P28.jpg" alt="Équipe U14 championne d'Île-de-France, photo de groupe sous les poteaux" referrerpolicy="no-referrer" onerror="this.remove()">
+              <figcaption class="fiche"><span class="ref">P28</span><span class="meta"><b>U14 — résultat</b>4:3 · 1200×900</span></figcaption>
+            </figure>
+            <div class="haut-case" style="background:var(--vert-sombre)">
+              <h4>U14</h4><span class="sous">Champions · Île-de-France</span>
+            </div>
+            <div class="corps-case">
+              <p>Une saison aboutie jusqu'au titre régional, décroché ensemble.</p>
+              <p>Le fruit d'un travail collectif mené toute l'année par le groupe et ses éducateurs.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="saison-groupe rev">
+        <p class="saison-soustitre">Vie du club</p>
+        <div class="cases-saison">
+
+          <article class="case-saison">
+            <figure class="photo" style="margin:0">
+              <img data-slot="P16" src="photos/P16.jpg" alt="Groupe de joueurs lors du déplacement du club en Espagne" referrerpolicy="no-referrer" onerror="this.remove()">
+              <figcaption class="fiche"><span class="ref">P16</span><span class="meta"><b>Vie du club</b>4:3 · 1200×900</span></figcaption>
+            </figure>
+            <div class="haut-case" style="background:var(--rouge)">
+              <h4>Espagne</h4><span class="sous">Déplacement du club</span>
+            </div>
+            <div class="corps-case">
+              <p>Un voyage qui restera dans les mémoires, entre plage et rugby.</p>
+              <p>L'occasion de souder le groupe en dehors du terrain.</p>
+            </div>
+          </article>
+
+          <article class="case-saison">
+            <figure class="photo" style="margin:0">
+              <img data-slot="P17" src="photos/P17.jpg" alt="Deux joueurs complices dans le car, en route pour un tournoi" referrerpolicy="no-referrer" onerror="this.remove()">
+              <figcaption class="fiche"><span class="ref">P17</span><span class="meta"><b>Vie du club</b>4:3 · 1200×900</span></figcaption>
+            </figure>
+            <div class="haut-case" style="background:var(--vert)">
+              <h4>Tournois</h4><span class="sous">Toute la saison</span>
+            </div>
+            <div class="corps-case">
+              <p>Des plateaux et des tournois chaque mois, pour toutes les catégories.</p>
+              <p>Autant d'occasions de jouer, rencontrer d'autres clubs et progresser.</p>
+            </div>
+          </article>
+
+          <article class="case-saison">
+            <figure class="photo" style="margin:0">
+              <img data-slot="P18" src="photos/P18.jpg" alt="Groupe du club posant devant un monument lors d'un déplacement" referrerpolicy="no-referrer" onerror="this.remove()">
+              <figcaption class="fiche"><span class="ref">P18</span><span class="meta"><b>Vie du club</b>4:3 · 1200×900</span></figcaption>
+            </figure>
+            <div class="haut-case" style="background:var(--rouge-sombre)">
+              <h4>Convivialité</h4><span class="sous">Pique-niques &amp; sorties</span>
+            </div>
+            <div class="corps-case">
+              <p>Des pique-niques et des sorties partagés entre joueurs, familles et éducateurs.</p>
+              <p>L'esprit du club se construit aussi autour de ces moments-là.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- APPEL -->
+    <section id="essai" class="appel">
+      <div class="fond" aria-hidden="true">
+        <figure class="photo" style="margin:0">
+          <img data-slot="P14" src="photos/P14.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+          <figcaption class="fiche"><span class="ref">P14</span><span class="meta"><b>Fond de l'appel</b>16:9 · 2400×1350<br>Terrain vide, lumière du matin</span></figcaption>
+        </figure>
+      </div>
+      <p class="eyebrow rev">Sans licence, sans matériel, sans engagement</p>
+      <h2 class="rev">Venez<br><em>essayer</em></h2>
+      <p class="rev">Prenez un short et des baskets, venez sur un créneau de votre catégorie. Le premier entraînement ne coûte rien et ne vous engage à rien.</p>
+      <a class="bouton-magnetique rev" id="magnetique" href="#essai">
+        Je veux essayer
+        <span class="sous">Stade des Bourgognes</span>
+      </a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="grille">
+    <div>
+      <h4>Où</h4>
+      <p class="adresse">Stade des<br><em>Bourgognes</em><br>Chantilly</p>
+    </div>
+    <div>
+      <h4>Le club</h4>
+      <ul>
+        <li><a href="#">Accueil</a></li>
+        <li><a href="#categories">École de rugby</a></li>
+        <li><a href="#essai">Je veux essayer le rugby</a></li>
+        <li><a href="#">Sponsoring</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Label</h4>
+      <ul>
+        <li><a href="https://www.ffr.fr/jouer-au-rugby/ecole_de_rugby/labellisation-edr">Labellisation EDR — FFR</a></li>
+        <li>1<sup>re</sup> étoile obtenue en 2022</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <span>Prototype — ROCC École de Rugby</span>
+    <span>Mentions légales · CGU · Confidentialité</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-inscription" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titre-form">
+    <button type="button" class="modal-fermer" id="modal-fermer" aria-label="Fermer la fiche d'inscription">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <div id="vue-formulaire">
+      <div class="modal-bandeau">
+        <p class="eyebrow" style="color:#ffffffb3">Premier entraînement gratuit</p>
+        <h2 id="modal-titre-form">Je veux <em>essayer</em></h2>
+        <p class="presentation">Remplissez cette fiche, le club vous recontacte pour organiser la venue de votre enfant sur un créneau de sa catégorie.</p>
+      </div>
+      <div class="modal-corps">
+        <form id="form-inscription" novalidate action="https://formspree.io/f/mppaokkj" method="POST">
+          <!-- Formspree : créer un formulaire sur formspree.io avec l'email du club, coller son ID ci-dessus -->
+          <input type="hidden" name="_subject" value="Nouvelle demande d'essai — École de rugby ROCC">
+
+          <div class="champ">
+            <label for="champ-enfant">Nom et prénom de l'enfant</label>
+            <input type="text" id="champ-enfant" name="enfant" autocomplete="off" required>
+          </div>
+
+          <div class="champ">
+            <label for="champ-annee">Année de naissance de l'enfant</label>
+            <input type="number" id="champ-annee" name="annee" inputmode="numeric" min="2005" max="2026" placeholder="Ex. 2016" required>
+            <span class="suggestion-cat" id="suggestion-cat" aria-live="polite">Indiquez l'année de naissance pour voir la catégorie</span>
+          </div>
+
+          <div class="champ">
+            <label for="champ-parent">Nom du parent / responsable légal</label>
+            <input type="text" id="champ-parent" name="parent" autocomplete="name" required>
+          </div>
+
+          <div class="ligne-deux">
+            <div class="champ">
+              <label for="champ-email">Email de contact</label>
+              <input type="email" id="champ-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="champ">
+              <label for="champ-telephone">Téléphone de contact</label>
+              <input type="tel" id="champ-telephone" name="telephone" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="champ-message">Message (optionnel)</label>
+            <textarea id="champ-message" name="message" rows="3"></textarea>
+          </div>
+
+          <div class="champ-checkbox">
+            <input type="checkbox" id="champ-consentement" name="consentement" required>
+            <label for="champ-consentement">J'ai lu et j'accepte que mes données soient utilisées uniquement pour être recontacté par le club.</label>
+          </div>
+
+          <p class="erreur-envoi" id="erreur-envoi" role="alert" hidden>L'envoi a échoué. Vérifiez votre connexion et réessayez, ou contactez-nous directement.</p>
+
+          <button type="submit" class="bouton-inscrire" id="bouton-envoyer">Envoyer la demande</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="vue-confirmation" hidden>
+      <div class="modal-bandeau" style="background:var(--rouge)">
+        <p class="eyebrow" style="color:#ffffffb3">Demande envoyée</p>
+        <h2 id="modal-titre-confirmation" tabindex="-1">C'est noté</h2>
+      </div>
+      <div class="modal-corps">
+        <p>Merci ! La demande pour <strong id="recap-nom"></strong> a bien été enregistrée.</p>
+        <p id="recap-categorie-ligne">Catégorie suggérée : <strong id="recap-categorie"></strong></p>
+        <p id="recap-creneau-ligne" hidden>Créneau : <span id="recap-creneau"></span></p>
+        <p>Le club revient vers vous prochainement par email ou téléphone pour organiser le premier entraînement gratuit.</p>
+        <button type="button" class="bouton-inscrire" id="confirmation-fermer">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Loader */
+  var loader = document.getElementById('loader');
+  function demarrer(){
+    document.body.classList.add('pret');
+    if (loader) loader.classList.add('parti');
+    setTimeout(function(){ if(loader) loader.remove(); }, 1000);
+  }
+  if (reduit){ document.body.classList.add('pret'); if(loader) loader.remove(); }
+  else { window.addEventListener('load', function(){ setTimeout(demarrer, 900); }); }
+
+  /* Slots vides : retirer les <img> sans src pour révéler la fiche */
+  document.querySelectorAll('img[data-slot]').forEach(function(im){
+    if(!im.getAttribute('src')) im.remove();
+  });
+
+  /* Entête */
+  var entete = document.getElementById('entete');
+  function majEntete(){ entete.classList.toggle('colle', window.scrollY > window.innerHeight * 0.5); }
+  majEntete();
+
+  /* Révélations */
+  var io = new IntersectionObserver(function(entrees){
+    entrees.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vu'); io.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rev').forEach(function(el){ io.observe(el); });
+
+  /* Ligne de passe */
+  var fil = document.getElementById('fil');
+  var ligne = document.getElementById('ligne-passe');
+  var longueur = 0;
+  if (ligne){
+    longueur = ligne.getTotalLength();
+    ligne.style.strokeDasharray = longueur;
+    ligne.style.strokeDashoffset = longueur;
+  }
+  function majLigne(){
+    if(!ligne || !fil) return;
+    var r = fil.getBoundingClientRect();
+    var p = (window.innerHeight * 0.85 - r.top) / (r.height * 0.9);
+    p = Math.max(0, Math.min(1, p));
+    ligne.style.strokeDashoffset = longueur * (1 - p);
+  }
+
+  /* Parallaxe de la bande P08 */
+  var bande = document.getElementById('bande-parallaxe');
+  var bandeImg = bande ? bande.querySelector('.photo > *') : null;
+  function majParallaxe(){
+    if(!bande || reduit) return;
+    var r = bande.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+    var cible = bande.querySelector('.photo img');
+    if (cible) cible.style.transform = 'scale(1.14) translateY(' + ((p - .5) * -6) + '%)';
+  }
+
+  majLigne(); majParallaxe();
+
+  var enAttente = false;
+  window.addEventListener('scroll', function(){
+    if(enAttente) return;
+    enAttente = true;
+    requestAnimationFrame(function(){ majEntete(); majLigne(); majParallaxe(); enAttente = false; });
+  }, {passive:true});
+  window.addEventListener('resize', function(){
+    if(ligne){ longueur = ligne.getTotalLength(); ligne.style.strokeDasharray = longueur; }
+    majLigne();
+  });
+
+  /* Slider */
+  var piste = document.getElementById('piste');
+  if (piste){
+    var bas=false, xDep=0, gDep=0, bouge=false;
+    piste.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'touch') return;
+      bas=true; bouge=false; xDep=e.clientX; gDep=piste.scrollLeft;
+      piste.classList.add('tire'); piste.setPointerCapture(e.pointerId);
+    });
+    piste.addEventListener('pointermove', function(e){
+      if(!bas) return;
+      var d = e.clientX - xDep;
+      if (Math.abs(d) > 4) bouge = true;
+      piste.scrollLeft = gDep - d;
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){
+      piste.addEventListener(t, function(){ bas=false; piste.classList.remove('tire'); });
+    });
+    piste.addEventListener('click', function(e){ if(bouge) e.preventDefault(); }, true);
+    function pas(){ var c = piste.querySelector('.carte'); return c ? c.offsetWidth + 16 : 320; }
+    document.getElementById('suiv').addEventListener('click', function(){ piste.scrollBy({left:pas(), behavior:'smooth'}); });
+    document.getElementById('prec').addEventListener('click', function(){ piste.scrollBy({left:-pas(), behavior:'smooth'}); });
+  }
+
+  /* Bouton magnétique */
+  var bm = document.getElementById('magnetique');
+  if (bm && !reduit && window.matchMedia('(hover:hover)').matches){
+    bm.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1), background .35s, color .35s';
+    window.addEventListener('mousemove', function(e){
+      var r = bm.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+      if (Math.hypot(dx,dy) < r.width/2 + 90) bm.style.transform = 'translate(' + dx*0.22 + 'px,' + dy*0.22 + 'px)';
+      else bm.style.transform = 'translate(0,0)';
+    }, {passive:true});
+  }
+
+  /* Ancres */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (a.id === 'magnetique') return; // gérée par la modale d'inscription
+      var h = a.getAttribute('href');
+      if (h === '#') return;
+      var cible = document.querySelector(h);
+      if (cible){ e.preventDefault(); cible.scrollIntoView({behavior: reduit ? 'auto' : 'smooth', block:'start'}); }
+    });
+  });
+
+  /* Modale d'inscription */
+  var CATEGORIES = [
+    {min:2021, max:2023, nom:'Baby / U6', creneau:'Samedi 10:00 – 10:45'},
+    {min:2019, max:2020, nom:'U8', creneau:'Mardi 18:00 – 19:30'},
+    {min:2017, max:2018, nom:'U10', creneau:'Mardi 18:00–19:30 · Samedi 10:30–12:00'},
+    {min:2015, max:2016, nom:'U12', creneau:'Mardi 18:00–19:30 · Samedi 11:00–12:30'},
+    {min:2013, max:2014, nom:'U14', creneau:'Mercredi 18:30–20:30 · Samedi 11:30–13:30'},
+    {min:2011, max:2012, nom:'U16', creneau:'Mercredi 18:30–20:00 · Vendredi 18:30–20:00'}
+  ];
+  function trouverCategorie(annee){
+    for (var i=0; i<CATEGORIES.length; i++){
+      if (annee >= CATEGORIES[i].min && annee <= CATEGORIES[i].max) return CATEGORIES[i];
+    }
+    return null;
+  }
+
+  var declencheur = document.getElementById('magnetique');
+  var superposition = document.getElementById('modal-inscription');
+
+  if (declencheur && superposition){
+    var boiteModale = superposition.querySelector('.modal');
+    var boutonFermer = document.getElementById('modal-fermer');
+    var vueFormulaire = document.getElementById('vue-formulaire');
+    var vueConfirmation = document.getElementById('vue-confirmation');
+    var formulaire = document.getElementById('form-inscription');
+    var champAnnee = document.getElementById('champ-annee');
+    var suggestion = document.getElementById('suggestion-cat');
+    var boutonFermerConfirmation = document.getElementById('confirmation-fermer');
+    var boutonEnvoyer = document.getElementById('bouton-envoyer');
+    var erreurEnvoi = document.getElementById('erreur-envoi');
+    var dernierFocus = null;
+
+    function majSuggestion(){
+      var val = parseInt(champAnnee.value, 10);
+      suggestion.classList.remove('actif', 'hors');
+      if (!val){
+        suggestion.textContent = "Indiquez l'année de naissance pour voir la catégorie";
+        return;
+      }
+      var cat = trouverCategorie(val);
+      if (cat){
+        suggestion.textContent = 'Catégorie suggérée : ' + cat.nom;
+        suggestion.classList.add('actif');
+      } else {
+        suggestion.textContent = 'Hors tranche d’âge de l’école — contactez-nous directement';
+        suggestion.classList.add('hors');
+      }
+    }
+    champAnnee.addEventListener('input', majSuggestion);
+
+    function elementsFocusables(){
+      var liste = superposition.querySelectorAll('button, input, textarea, select, a[href], [tabindex]:not([tabindex="-1"])');
+      return Array.prototype.filter.call(liste, function(el){ return el.offsetParent !== null; });
+    }
+
+    function gererTouches(e){
+      if (e.key === 'Escape'){ fermerModale(); return; }
+      if (e.key === 'Tab'){
+        var f = elementsFocusables();
+        if (!f.length) return;
+        var premier = f[0], dernier = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === premier){ e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier){ e.preventDefault(); premier.focus(); }
+      }
+    }
+
+    function ouvrirModale(e){
+      if (e) e.preventDefault();
+      dernierFocus = document.activeElement;
+      formulaire.reset();
+      majSuggestion();
+      erreurEnvoi.hidden = true;
+      vueFormulaire.hidden = false;
+      vueConfirmation.hidden = true;
+      boiteModale.setAttribute('aria-labelledby', 'modal-titre-form');
+      superposition.classList.add('ouvert');
+      superposition.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-actif');
+      document.addEventListener('keydown', gererTouches);
+      setTimeout(function(){
+        var f = elementsFocusables();
+        if (f.length) f[0].focus();
+      }, 60);
+    }
+
+    function fermerModale(){
+      superposition.classList.remove('ouvert');
+      superposition.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-actif');
+      document.removeEventListener('keydown', gererTouches);
+      if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+    }
+
+    declencheur.addEventListener('click', ouvrirModale);
+    boutonFermer.addEventListener('click', fermerModale);
+    boutonFermerConfirmation.addEventListener('click', fermerModale);
+    superposition.addEventListener('click', function(e){ if (e.target === superposition) fermerModale(); });
+
+    formulaire.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!formulaire.checkValidity()){ formulaire.reportValidity(); return; }
+
+      erreurEnvoi.hidden = true;
+      boutonEnvoyer.disabled = true;
+      boutonEnvoyer.textContent = 'Envoi en cours…';
+
+      fetch(formulaire.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(formulaire)
+      })
+        .then(function(reponse){
+          if (!reponse.ok) throw new Error('echec');
+          afficherConfirmation();
+        })
+        .catch(function(){
+          erreurEnvoi.hidden = false;
+        })
+        .then(function(){
+          boutonEnvoyer.disabled = false;
+          boutonEnvoyer.textContent = 'Envoyer la demande';
+        });
+    });
+
+    function afficherConfirmation(){
+      var nomEnfant = document.getElementById('champ-enfant').value.trim();
+      var cat = trouverCategorie(parseInt(champAnnee.value, 10));
+
+      document.getElementById('recap-nom').textContent = nomEnfant;
+      document.getElementById('recap-categorie').textContent = cat ? cat.nom : 'à confirmer avec le club';
+      var ligneCreneau = document.getElementById('recap-creneau-ligne');
+      if (cat){
+        document.getElementById('recap-creneau').textContent = cat.creneau;
+        ligneCreneau.hidden = false;
+      } else {
+        ligneCreneau.hidden = true;
+      }
+
+      vueFormulaire.hidden = true;
+      vueConfirmation.hidden = false;
+      boiteModale.setAttribute('aria-labelledby', 'modal-titre-confirmation');
+      boiteModale.scrollTop = 0;
+      var titreConfirmation = document.getElementById('modal-titre-confirmation');
+      titreConfirmation.focus();
+    }
+  }
+})();
+</script>
+</body>
+</html>
